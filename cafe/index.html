@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Assistant:wght@400;600;700&family=Amatic+SC:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Miriam+Libre:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@600&display=swap">
 <style>
 /* single deliberate look: cream ground, plum ink, gold detail (matches the hero photo) */
 :root{--bg:#FBF7F1;--ink:#2B2230;--plum:#3D2A4A;--gold:#A88452;color-scheme:light}
@@ -24,6 +26,27 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);margin:0}
 img{max-width:100%}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* the bill on a clipboard, after the poster */
+.bill{background:#E6D3B7;color:#33241C;padding:clamp(60px,8vw,104px) 20px;overflow:hidden}
+.bill-in{max-width:1000px;margin:0 auto;display:grid;gap:44px;justify-items:center}
+.bill-q{margin:0;max-width:480px;font-size:clamp(25px,3vw,33px);line-height:1.4;text-align:center;text-wrap:balance}
+.bill-q b{display:block;margin-top:6px;font-family:'Frank Ruhl Libre','David',serif;font-weight:900;font-size:clamp(46px,6vw,68px);line-height:1.05}
+.bill-end{margin:0;max-width:420px;font-size:clamp(21px,2.3vw,25px);line-height:1.45;font-weight:600;text-align:center;text-wrap:balance}
+.board{position:relative;box-sizing:border-box;width:min(92%,390px);padding:30px 16px 18px;background:#75553F;border-radius:14px;transform:rotate(3deg);box-shadow:0 18px 30px -14px rgba(51,36,28,.6)}
+.board svg{position:absolute;top:-34px;left:50%;margin-left:-66px;width:132px;height:88px}
+.sheet{background:#F6F3EC;color:#231F20;padding:52px 20px 34px;font-family:'Miriam Libre','Assistant','Arial Hebrew',sans-serif}
+.sheet h3{margin:0;padding-bottom:14px;border-bottom:2px dashed #231F20;font-weight:700;font-size:27px;line-height:1.2}
+.sheet ul{margin:0;padding:0;list-style:none;border-bottom:2px dashed #231F20}
+.sheet li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;font-size:17.5px;line-height:1.3}
+.sheet li+li{border-top:1px solid #BDB6AB}
+.sheet li span:last-child{flex:none;font-family:'Playpen Sans Hebrew','Assistant',cursive;font-weight:600;font-size:27px;line-height:1;color:#25459A;transform:rotate(-4deg)}
+.sheet p{margin:20px 0 0;font-weight:700;font-size:24px;line-height:1.35}
+@media (min-width:820px){
+.bill-in{grid-template-columns:1fr 1fr;grid-template-areas:"q b" "e b";column-gap:72px;row-gap:30px}
+.bill-q{grid-area:q;align-self:end;justify-self:start;text-align:right}
+.bill-end{grid-area:e;align-self:start;justify-self:start;text-align:right}
+.board{grid-area:b;transform:rotate(6deg)}
+}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -121,18 +144,36 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </div>
 </section>
 
+<section class="bill">
+<div class="bill-in">
+<p class="bill-q">אם הייתם מקבלים חשבון על כל מה שמטריד אתכם, כמה הייתם <b>צריכים לשלם?</b></p>
+<div class="board">
+<svg viewBox="0 0 132 88" aria-hidden="true"><defs><linearGradient id="clip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E8C88"></stop><stop offset=".5" stop-color="#55534F"></stop><stop offset="1" stop-color="#33312E"></stop></linearGradient></defs><path fill="url(#clip)" fill-rule="evenodd" d="M66 2a23 23 0 0 1 23 23c0 12 4 21 13 27h22a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V56a4 4 0 0 1 4-4h22c9-6 13-15 13-27A23 23 0 0 1 66 2zm0 12a11 11 0 1 0 0 22 11 11 0 0 0 0-22z"></path><path fill="#A7A5A0" d="M8 74h116v3H8z"></path></svg>
+<div class="sheet">
+<h3>החשבון שלי:</h3>
+<ul>
+<li><span>לילות של מחשבות</span> <span>12</span></li>
+<li><span>שיחות שלא העזתי לפתוח</span> <span>4</span></li>
+<li><span>הזדמנויות שוויתרתי עליהן</span> <span>3</span></li>
+<li><span>אנרגיה שהתבזבזה</span> <span>אינסוף</span></li>
+</ul>
+<p>סה״כ: הרבה יותר ממה שחשבתי</p>
+</div>
+</div>
+<p class="bill-end">בואו לגלות איך אפשר להתחיל לשנות את החשבון.</p>
+</div>
+</section>
+
 <section style="padding: clamp(64px, 9vw, 112px) 20px; display: flex; justify-content: center">
-<div style="width: 100%; max-width: 1120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: clamp(44px, 6vw, 80px); align-items: center">
+<div style="width: 100%; max-width: 1120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: clamp(44px, 6vw, 80px); align-items: start">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Frank Ruhl Libre', 'David', serif; font-weight: 700; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; color: #2A1D33">מה קורה בסדנה?</h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.7; text-wrap: pretty"><strong>זה לא עוד ערב של הרצאה והקשבה. כאן אתם חלק מהחוויה.</strong></p>
 <p style="margin: 0; font-size: 19px; line-height: 1.7; text-wrap: pretty">סביב שולחנות קטנים, באווירה אינטימית תפגשו נקודות מבט שלא חשבתם עליהן, תגלו מה נמצא ב״חשבון״ של הסיפור שלכם ותפתחו תפריט של אפשרויות.</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #D9C9B0; border-radius: 6px; padding: 10px; box-shadow: 0 24px 48px -28px rgba(42, 29, 51, 0.35)">
-<div style="border: 1px solid #A88452; border-radius: 3px; padding: clamp(26px, 4vw, 44px) clamp(20px, 4vw, 44px); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Frank Ruhl Libre', 'David', serif; font-weight: 700; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; color: #2A1D33">עם מה יוצאים?</h2>
-<p style="margin: 0; font-size: 21px; line-height: 1.6; text-wrap: pretty">תצאו עם ה־<span dir="ltr">Take Away</span> האישי שלכם: אפשרות חדשה וצעד מעשי לקחת איתכם לחיים עצמם.</p>
-</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.7; text-wrap: pretty">תצאו עם ה־<span dir="ltr">Take Away</span> האישי שלכם: אפשרות חדשה וצעד מעשי לקחת איתכם לחיים עצמם.</p>
 </div>
 </div>
 </section>
