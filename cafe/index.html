@@ -277,12 +277,25 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     if(phone.replace(/\D/g,"").length<9){err.textContent="נא למלא מספר טלפון תקין";el["phone"].focus();return;}
     if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent="כתובת האימייל לא תקינה";el["email"].focus();return;}
     err.textContent="";
+    saveReg({name:name,phone:phone,email:email,ticket:LABEL[ticket],heard:heard,src:src});
     var msg="הרשמה ל\"בית קפה של אפשרויות\" 15.2.2027\nשם: "+name+"\nטלפון: "+phone+(email?"\nאימייל: "+email:"")+"\nכרטיס: "+LABEL[ticket]+(heard?"\nשמעתי עליכם דרך: "+heard:"")+(src?"\nמקור: "+src:"");
     document.getElementById("reg-wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
     document.getElementById("reg-pay").href=PAY[ticket];
     document.getElementById("reg-hello").textContent="תודה, "+name.split(" ")[0]+"!";
     setPay(false);f.hidden=true;done.hidden=false;done.scrollIntoView({behavior:"smooth",block:"center"});
   });
+  // שמירת הנרשמים בטופס גוגל. הכתובת מאפשרת רק להוסיף שורה, לא לקרוא
+  var LIST="https://docs.google.com/forms/d/e/1FAIpQLSd-aXTEH28fYj_-dNVrTZ0PWV_ztcYDsZARCTCXP5nqjgQWnA/formResponse",lastSaved="";
+  function saveReg(r){
+    try{
+      var b=new URLSearchParams();
+      b.set("entry.325774615",r.name);b.set("entry.1484013805",r.phone.replace(/^(0\d{2})(\d{7})$/,"$1-$2"));b.set("entry.1653766036",r.email);
+      b.set("entry.63272495",r.ticket);b.set("entry.745647312",r.heard);b.set("entry.479268059",r.src);
+      if(b.toString()===lastSaved)return;
+      lastSaved=b.toString();
+      fetch(LIST,{method:"POST",mode:"no-cors",credentials:"omit",keepalive:true,body:b}).catch(function(){lastSaved="";});
+    }catch(e){}
+  }
   var payBtn=document.getElementById("reg-pay");
   function setPay(on){payBtn.style.opacity=on?"1":".4";payBtn.style.pointerEvents=on?"auto":"none";payBtn.tabIndex=on?0:-1;payBtn.setAttribute("aria-disabled",on?"false":"true");}
   document.getElementById("reg-wa").addEventListener("click",function(){setPay(true);});
