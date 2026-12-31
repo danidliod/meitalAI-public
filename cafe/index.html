@@ -224,7 +224,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <span style="border: 2px solid #3D2A4A; color: #3D2A4A; font-family: 'Frank Ruhl Libre', 'David', serif; font-weight: 700; font-size: 22px; letter-spacing: 0.1em; padding: 4px 22px; transform: rotate(-4deg)">שמור</span>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-family: 'Frank Ruhl Libre', 'David', serif; font-weight: 900; font-size: clamp(34px, 4.5vw, 46px); line-height: 1.1; color: #2A1D33">שומרים מקום ליד השולחן</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5E5462; text-wrap: pretty">ממלאים פרטים, משלמים בפייבוקס, והמקום שלכם ליד השולחן שמור.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5E5462; text-wrap: pretty">ממלאים פרטים, בוחרים כרטיס, ובלחיצה אחת נרשמים ועוברים לתשלום בפייבוקס.</p>
 </div>
 <div style="width: 100%; display: flex; flex-direction: column; border-top: 1px solid #E3D9CC">
 <div style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid #E3D9CC; font-size: 18px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A88452" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>יום שני, 15.2.2027</div>
@@ -233,36 +233,19 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </div>
 <form id="reg-form" novalidate style="width: 100%; display: flex; flex-direction: column; gap: 16px; text-align: right">
 <span style="font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 34px; line-height: 1; color: #7A5C30; text-align: center">הרשמה ותשלום</span>
-<label class="rf"><span>שם מלא *</span><input name="name" type="text" autocomplete="name" required></label>
-<label class="rf"><span>טלפון נייד *</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr"></label>
-<label class="rf"><span>אימייל</span><input name="email" type="email" autocomplete="email" dir="ltr"></label>
+<label class="rf"><span>שם מלא *</span><input name="name" type="text" autocomplete="name" required aria-describedby="err-name"><span id="err-name" class="er" role="alert"></span></label>
+<label class="rf"><span>טלפון נייד *</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" aria-describedby="err-phone"><span id="err-phone" class="er" role="alert"></span></label>
+<label class="rf"><span>אימייל</span><input name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="err-email"><span id="err-email" class="er" role="alert"></span></label>
+<label class="rf"><span>איך שמעתם עלינו?</span><select name="heard"><option value="">בחרו</option><option>חברים ומכרים</option><option>פייסבוק</option><option>אינסטגרם</option><option>לינקדאין</option><option>וואטסאפ</option><option>הספרייה העירונית</option><option>אחר</option></select></label>
 <fieldset style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
 <legend style="font-size: 16px; font-weight: 700; color: #2A1D33; margin-bottom: 8px">בחרו כרטיס *</legend>
 <label class="tk"><input type="radio" name="ticket" value="single" checked><span class="tk-name">כרטיס יחיד</span><span class="tk-price">190 ₪</span><span class="tk-sub">למשתתף אחד</span></label>
 <label class="tk"><input type="radio" name="ticket" value="pair"><span class="tk-name">זוג כרטיסים</span><span class="tk-price">340 ₪</span><span class="tk-sub">מגיעים בשניים · 170 ₪ לכל אחד</span></label>
 </fieldset>
-<label class="rf"><span>איך שמעתם עלינו?</span><select name="heard"><option value="">בחרו</option><option>חברים ומכרים</option><option>פייסבוק</option><option>אינסטגרם</option><option>לינקדאין</option><option>וואטסאפ</option><option>הספרייה העירונית</option><option>אחר</option></select></label>
-<p id="reg-err" role="alert" style="margin: 0; min-height: 1em; color: #A3362B; font-size: 15px; font-weight: 600"></p>
-<button type="submit" style="min-height: 54px; border: 0; border-radius: 999px; background: #3D2A4A; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">שליחת הפרטים ומעבר לתשלום</button>
+<a id="reg-go" href="https://links.payboxapp.com/KjSGrm9Nf7b" target="_blank" rel="noopener" style="min-height: 60px; box-sizing: border-box; padding: 12px 18px; border-radius: 999px; background: #3D2A4A; color: #FFFFFF; font-size: 19px; font-weight: 700; text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center">להרשמה ולתשלום בפייבוקס · 190 ₪</a>
+<div id="reg-status" role="status" hidden style="background: #FBF7F1; border: 1px solid #D9C9B0; border-radius: 14px; padding: 14px 16px; text-align: center; font-size: 16px; line-height: 1.6; color: #2A1D33"><strong id="reg-msg"></strong><br>פייבוקס לא נפתח? <a id="reg-again" href="https://links.payboxapp.com/KjSGrm9Nf7b" target="_blank" rel="noopener" style="color: #3D2A4A; font-weight: 700">לתשלום בפייבוקס</a><span id="reg-fail" hidden><br><a id="reg-wa" href="#" target="_blank" rel="noopener" style="color: #A3362B; font-weight: 700">שליחת הפרטים בוואטסאפ</a></span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5462; text-align: center">התשלום באפליקציית פייבוקס. במחשב יופיע קוד לסריקה עם הטלפון.<br>המקום שלכם שמור אחרי התשלום, ונשלח לכם תזכורת לפני הערב.</p>
 </form>
-<div id="reg-done" hidden style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px">
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2A1D33"><strong id="reg-hello"></strong> נשאר רק התשלום, והמקום שלכם שמור.</p>
-<a id="reg-pay" href="#" target="_blank" rel="noopener" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 18px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none; min-height: 58px; font-size: 19px; background: #3D2A4A; color: #FFFFFF">תשלום בפייבוקס</a>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5462">התשלום נפתח באפליקציית פייבוקס. במחשב יופיע קוד לסריקה עם הטלפון.</p>
-<p id="reg-fail" role="alert" hidden style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; color: #A3362B">הפרטים לא נקלטו אצלנו. שלחו אותם בוואטסאפ, כדי שנדע שנרשמתם.</p>
-<a id="reg-wa" href="#" target="_blank" rel="noopener" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 18px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none; background: #FBF7F1; border: 1px solid #D9C9B0; color: #2A1D33">שליחת הפרטים גם בוואטסאפ (לא חובה)</a>
-<p style="margin: 0; font-size: 15px; color: #5E5462">נשלח לכם תזכורת לפני הערב.</p>
-<button id="reg-back" type="button" style="border: 0; background: none; color: #3D2A4A; font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer">תיקון פרטים</button>
-</div>
-<div id="pay-links" style="width: 100%; box-sizing: border-box; border-top: 1px solid #E3D9CC; padding-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px">
-<h3 style="margin: 0; font-family: 'Frank Ruhl Libre', 'David', serif; font-weight: 700; font-size: 26px; line-height: 1.2; color: #2A1D33">תשלום בפייבוקס</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5E5462">קודם ממלאים את הפרטים בטופס, כדי שנדע מי שילם.</p>
-<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
-<a class="pb" href="https://links.payboxapp.com/KjSGrm9Nf7b" target="_blank" rel="noopener"><strong>כרטיס יחיד 190 ₪</strong><span>לתשלום בפייבוקס</span></a>
-<a class="pb" href="https://links.payboxapp.com/B21gW0fOf7b" target="_blank" rel="noopener"><strong>זוג 340 ₪</strong><span>לתשלום בפייבוקס</span></a>
-</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5462">התשלום נפתח באפליקציית פייבוקס. במחשב יופיע קוד לסריקה עם הטלפון.</p>
-</div>
 <style>
 [hidden]{display:none!important}
 .rf{display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:700;color:#2A1D33}
@@ -272,48 +255,56 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .tk input{position:absolute;opacity:0;pointer-events:none}
 .tk-name{font-size:16px;font-weight:700;color:#5E5462}.tk-price{font-family:'Frank Ruhl Libre','David',serif;font-weight:900;font-size:40px;line-height:1.1;color:#2A1D33}.tk-sub{font-size:14px;color:#5E5462}
 .tk:has(input:checked){background:#3D2A4A;border-color:#3D2A4A}.tk:has(input:checked) .tk-name{color:#E2C48F}.tk:has(input:checked) .tk-price{color:#fff}.tk:has(input:checked) .tk-sub{color:#E9DFEA}
-.pb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:12px 14px;box-sizing:border-box;border:2px solid #3D2A4A;border-radius:14px;background:#fff;color:#3D2A4A;text-decoration:none}
-.pb strong{font-size:20px}.pb span{font-size:15px;text-decoration:underline}.pb:hover{background:#FBF7F1}
+.er{font-size:15px;font-weight:600;color:#A3362B}.er:empty{display:none}.rf input[aria-invalid=true]{border-color:#A3362B}
 .tk:has(input:focus-visible){outline:2px solid #A88452;outline-offset:2px}
 </style>
 <script>
 (function(){
   var PAY={single:"https://links.payboxapp.com/KjSGrm9Nf7b",pair:"https://links.payboxapp.com/B21gW0fOf7b"};
-  var LABEL={single:"כרטיס יחיד (190 ₪)",pair:"זוג כרטיסים (340 ₪)"};
+  var LABEL={single:"כרטיס יחיד (190 ₪)",pair:"זוג כרטיסים (340 ₪)"},PRICE={single:"190 ₪",pair:"340 ₪"};
   var WA="972525241686";
   var src=""; try{src=new URLSearchParams(location.search).get("src")||"";}catch(e){}
-  var f=document.getElementById("reg-form"),links=document.getElementById("pay-links"),done=document.getElementById("reg-done"),err=document.getElementById("reg-err");
-  f.addEventListener("submit",function(e){
-    e.preventDefault();
-    var el=f.elements,name=el["name"].value.trim(),phone=el["phone"].value.replace(/[^0-9+]/g,""),email=el["email"].value.trim(),ticket=el["ticket"].value,heard=el["heard"].value;
-    if(name.length<2){err.textContent="נא למלא שם מלא";el["name"].focus();return;}
-    if(phone.replace(/\D/g,"").length<9){err.textContent="נא למלא מספר טלפון תקין";el["phone"].focus();return;}
-    if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent="כתובת האימייל לא תקינה";el["email"].focus();return;}
-    err.textContent="";
-    saveReg({name:name,phone:phone,email:email,ticket:LABEL[ticket],heard:heard,src:src});
-    var msg="הרשמה ל\"בית קפה של אפשרויות\" 15.2.2027\nשם: "+name+"\nטלפון: "+phone+(email?"\nאימייל: "+email:"")+"\nכרטיס: "+LABEL[ticket]+(heard?"\nשמעתי עליכם דרך: "+heard:"")+(src?"\nמקור: "+src:"");
-    document.getElementById("reg-wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
-    var pay=document.getElementById("reg-pay");pay.href=PAY[ticket];pay.textContent="תשלום בפייבוקס · "+(ticket==="pair"?"זוג 340 ₪":"כרטיס יחיד 190 ₪");
-    document.getElementById("reg-hello").textContent="תודה, "+name.split(" ")[0]+"!";
-    f.hidden=true;links.hidden=true;done.hidden=false;done.scrollIntoView({behavior:"smooth",block:"center"});
+  function id(x){return document.getElementById(x);}
+  var f=id("reg-form"),go=id("reg-go"),el=f.elements;
+  function ticket(){return f.querySelector('input[name="ticket"]:checked').value;}
+  // הכפתור הוא קישור רגיל לקבוצה שנבחרה, כדי שהטלפון יפתח את פייבוקס בלחיצה עצמה
+  function sync(){var t=ticket();go.href=PAY[t];go.textContent="להרשמה ולתשלום בפייבוקס · "+PRICE[t];}
+  f.addEventListener("change",sync);window.addEventListener("pageshow",sync);sync();
+  function check(n,ok,text){id("err-"+n).textContent=ok?"":text;if(ok)el[n].removeAttribute("aria-invalid");else el[n].setAttribute("aria-invalid","true");return ok;}
+  go.addEventListener("click",function(e){
+    var name=el["name"].value.trim(),phone=el["phone"].value.replace(/[^0-9+]/g,""),email=el["email"].value.trim(),heard=el["heard"].value,t=ticket();
+    var a=check("name",name.length>=2,"נא למלא שם מלא");
+    var b=check("phone",phone.replace(/\D/g,"").length>=9,"נא למלא מספר טלפון תקין");
+    var c=check("email",!email||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email),"כתובת האימייל לא תקינה");
+    if(!(a&&b&&c)){e.preventDefault();el[!a?"name":!b?"phone":"email"].focus();return;}
+    sync();
+    var msg="הרשמה ל\"בית קפה של אפשרויות\" 15.2.2027\nשם: "+name+"\nטלפון: "+phone+(email?"\nאימייל: "+email:"")+"\nכרטיס: "+LABEL[t]+(heard?"\nשמעתי עליכם דרך: "+heard:"")+(src?"\nמקור: "+src:"");
+    id("reg-wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+    id("reg-again").href=PAY[t];id("reg-again").textContent="לתשלום בפייבוקס · "+PRICE[t];
+    id("reg-status").hidden=false;
+    saveReg({name:name,phone:phone,email:email,ticket:LABEL[t],heard:heard,src:src});
   });
+  f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();go.click();}});
+  f.addEventListener("submit",function(e){e.preventDefault();});
   // שמירת הנרשמים בטופס גוגל. הכתובת מאפשרת רק להוסיף שורה, לא לקרוא
   var LIST="https://docs.google.com/forms/d/e/1FAIpQLSd-aXTEH28fYj_-dNVrTZ0PWV_ztcYDsZARCTCXP5nqjgQWnA/formResponse",lastSaved="";
+  function say(ok,text){id("reg-msg").textContent=text;id("reg-fail").hidden=ok;}
+  function saved(){say(true,"הפרטים נשמרו.");}
+  function notSaved(){lastSaved="";say(false,"הפרטים לא נשמרו. שלחו אותם בוואטסאפ, כדי שנדע שנרשמתם.");}
   function saveReg(r){
     try{
       var b=new URLSearchParams();
       b.set("entry.325774615",r.name);b.set("entry.1484013805",r.phone.replace(/^(0\d{2})(\d{7})$/,"$1-$2"));b.set("entry.1653766036",r.email);
       b.set("entry.63272495",r.ticket);b.set("entry.745647312",r.heard);b.set("entry.479268059",r.src);
-      if(b.toString()===lastSaved)return;
-      lastSaved=b.toString();
-      setFail(false);
-      fetch(LIST,{method:"POST",mode:"no-cors",credentials:"omit",keepalive:true,body:b}).catch(notSaved);
+      var body=b.toString();
+      if(body===lastSaved)return;
+      lastSaved=body;say(true,"שומרים את הפרטים…");
+      // השמירה צריכה להסתיים גם אם הטלפון עובר לפייבוקס ויוצא מהדף
+      var keep=typeof Request!=="undefined"&&"keepalive" in Request.prototype;
+      if(!keep&&navigator.sendBeacon){if(navigator.sendBeacon(LIST,b))saved();else notSaved();return;}
+      fetch(LIST,{method:"POST",mode:"no-cors",credentials:"omit",keepalive:true,body:b}).then(function(){if(lastSaved===body)saved();},notSaved);
     }catch(e){notSaved();}
   }
-  // אם השמירה נכשלה, מבקשים לשלוח את הפרטים בוואטסאפ. התשלום פתוח בכל מקרה
-  function setFail(on){document.getElementById("reg-fail").hidden=!on;document.getElementById("reg-wa").textContent=on?"שליחת הפרטים בוואטסאפ":"שליחת הפרטים גם בוואטסאפ (לא חובה)";}
-  function notSaved(){lastSaved="";setFail(true);}
-  document.getElementById("reg-back").addEventListener("click",function(){done.hidden=true;f.hidden=false;links.hidden=false;});
 })();
 </script>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
